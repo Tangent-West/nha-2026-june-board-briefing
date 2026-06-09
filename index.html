@@ -1,0 +1,3054 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="National Hemp Association June 2026 Board Briefing executive dashboard.">
+  <title>National Hemp Association | June 2026 Board Briefing</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            nhaBrown: "#6E3B1F",
+            nhaGreen: "#7FA83B",
+            nhaCream: "#F7F5EF",
+            nhaCharcoal: "#2E2E2E"
+          },
+          fontFamily: {
+            serif: ["Georgia", "Cambria", "Times New Roman", "serif"],
+            sans: ["Inter", "ui-sans-serif", "system-ui", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --brown: #6e3b1f;
+      --green: #7fa83b;
+      --cream: #f7f5ef;
+      --white: #ffffff;
+      --charcoal: #2e2e2e;
+      --ink: #1f2320;
+      --muted: #6d7067;
+      --line: rgba(46, 46, 46, 0.14);
+      --blue: #233a4d;
+      --red: #8b2f28;
+      --gold: #c3a35d;
+      --shadow: 0 20px 60px rgba(31, 35, 32, 0.12);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      margin: 0;
+      color: var(--charcoal);
+      background: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    video {
+      display: block;
+      max-width: 100%;
+    }
+
+    .serif {
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+    }
+
+    .section {
+      position: relative;
+      padding: clamp(76px, 8vw, 118px) 0;
+      overflow: hidden;
+    }
+
+    .section-inner {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--brown);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .section-kicker::before {
+      content: "";
+      display: block;
+      width: 36px;
+      height: 2px;
+      background: var(--green);
+    }
+
+    .section-title {
+      max-width: 880px;
+      margin: 0;
+      color: var(--ink);
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: clamp(2.15rem, 5vw, 5rem);
+      font-weight: 500;
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .section-subtitle {
+      max-width: 740px;
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.7vw, 1.22rem);
+      line-height: 1.7;
+    }
+
+    .top-nav {
+      position: fixed;
+      z-index: 80;
+      top: 0;
+      right: 0;
+      left: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(31, 35, 32, 0.5);
+      color: var(--white);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+      transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .top-nav.scrolled {
+      border-color: rgba(46, 46, 46, 0.1);
+      background: rgba(247, 245, 239, 0.94);
+      color: var(--charcoal);
+      box-shadow: 0 8px 30px rgba(31, 35, 32, 0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: min(1280px, calc(100% - 32px));
+      min-height: 72px;
+      margin: 0 auto;
+      gap: 24px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: max-content;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      width: 42px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .brand-mark img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-name {
+      font-size: 0.75rem;
+      line-height: 1.2;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(8px, 1vw, 16px);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 28px 0 24px;
+      opacity: 0.78;
+      transition: opacity 160ms ease, color 160ms ease;
+      white-space: nowrap;
+    }
+
+    .nav-links a::after {
+      position: absolute;
+      right: 0;
+      bottom: 17px;
+      left: 0;
+      height: 2px;
+      content: "";
+      background: var(--green);
+      opacity: 0;
+      transform: scaleX(0.4);
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      opacity: 1;
+    }
+
+    .nav-links a.active::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+      box-shadow: 0 6px 0 currentColor, 0 -6px 0 currentColor;
+    }
+
+    .mobile-panel {
+      display: none;
+      width: min(100%, 1280px);
+      margin: 0 auto;
+      padding: 0 16px 18px;
+    }
+
+    .mobile-panel a {
+      display: block;
+      border-top: 1px solid rgba(127, 168, 59, 0.2);
+      padding: 14px 4px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mobile-panel.open {
+      display: block;
+    }
+
+    .hero {
+      display: grid;
+      min-height: 100svh;
+      place-items: center;
+      isolation: isolate;
+      overflow: hidden;
+      background: #101411;
+      color: var(--white);
+      text-align: center;
+    }
+
+    .hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -3;
+    }
+
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      content: "";
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero::after {
+      position: absolute;
+      inset: auto 0 0;
+      z-index: -1;
+      height: 34%;
+      content: "";
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(14, 16, 14, 0.72));
+    }
+
+    .hero-content {
+      width: min(980px, calc(100% - 40px));
+      padding-top: 56px;
+    }
+
+    .hero-logo {
+      display: inline-flex;
+      width: clamp(82px, 8vw, 118px);
+      height: clamp(82px, 8vw, 118px);
+      margin-bottom: 22px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-logo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .hero-eyebrow {
+      margin-bottom: 16px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      opacity: 0.84;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: clamp(2.7rem, 6.8vw, 5.85rem);
+      font-weight: 500;
+      line-height: 0.94;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+
+    .hero h2 {
+      margin: 14px 0 0;
+      color: #e7efd7;
+      font-size: clamp(1.18rem, 2vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .hero p {
+      max-width: 900px;
+      margin: 16px auto 0;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+      line-height: 1.58;
+    }
+
+    .hero p + p {
+      margin-top: 9px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      gap: 10px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0 22px;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      text-transform: uppercase;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, color 160ms ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--white);
+      color: var(--brown);
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .btn-outline {
+      border-color: rgba(255, 255, 255, 0.54);
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-outline-dark {
+      border-color: rgba(46, 46, 46, 0.22);
+      color: var(--charcoal);
+      background: rgba(255, 255, 255, 0.4);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      width: 1px;
+      height: 54px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.28);
+      transform: translateX(-50%);
+    }
+
+    .scroll-cue::after {
+      display: block;
+      width: 100%;
+      height: 50%;
+      content: "";
+      background: var(--white);
+      animation: scrollLine 1.8s ease-in-out infinite;
+    }
+
+    @keyframes scrollLine {
+      0% {
+        transform: translateY(-100%);
+      }
+      100% {
+        transform: translateY(210%);
+      }
+    }
+
+    .dashboard-band {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--charcoal);
+      color: var(--white);
+    }
+
+    .dashboard-band .section-title {
+      color: var(--white);
+    }
+
+    .dashboard-band .section-subtitle {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .dashboard-band .section-kicker {
+      color: #d8c4a6;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 42px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 42px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      margin-top: 42px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+    }
+
+    .card.dark {
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: none;
+    }
+
+    .kpi-card {
+      min-height: 154px;
+      padding: 24px;
+    }
+
+    .kpi-number {
+      color: var(--brown);
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: clamp(2rem, 3.4vw, 3.2rem);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .dark .kpi-number {
+      color: #dfe9c9;
+    }
+
+    .kpi-label {
+      margin-top: 12px;
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dark .kpi-label {
+      color: var(--white);
+    }
+
+    .kpi-caption {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .dark .kpi-caption {
+      color: rgba(255, 255, 255, 0.66);
+    }
+
+    .status-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .status-card summary {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 156px;
+      padding: 24px;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    .status-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .status-title {
+      margin: 0;
+      color: var(--ink);
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: 1.55rem;
+      font-weight: 500;
+      line-height: 1.12;
+    }
+
+    .status-label {
+      display: inline-flex;
+      align-items: center;
+      width: max-content;
+      margin-top: 18px;
+      border: 1px solid rgba(127, 168, 59, 0.32);
+      border-radius: 999px;
+      padding: 8px 10px;
+      color: #446014;
+      background: rgba(127, 168, 59, 0.12);
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .expand-mark {
+      display: grid;
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      place-items: center;
+      border: 1px solid rgba(46, 46, 46, 0.15);
+      border-radius: 50%;
+      color: var(--brown);
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: transform 160ms ease;
+    }
+
+    details[open] .expand-mark {
+      transform: rotate(45deg);
+    }
+
+    .check-list {
+      display: grid;
+      gap: 9px;
+      margin: 0;
+      padding: 0 24px 24px;
+      color: var(--charcoal);
+      list-style: none;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.94rem;
+      line-height: 1.35;
+    }
+
+    .check {
+      display: inline-grid;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--white);
+      background: var(--green);
+      font-size: 0.75rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .statement {
+      margin-top: 34px;
+      border-left: 4px solid var(--green);
+      padding: 22px 26px;
+      background: rgba(255, 255, 255, 0.68);
+      color: var(--ink);
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: clamp(1.22rem, 2.1vw, 1.75rem);
+      line-height: 1.35;
+    }
+
+    .challenge-grid,
+    .progress-grid,
+    .next-grid,
+    .audience-bridge-grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .challenge-grid {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+
+    .progress-grid {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .next-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .audience-bridge-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: stretch;
+    }
+
+    .challenge-card,
+    .progress-card,
+    .next-card,
+    .insight-panel,
+    .strategy-cta-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+    }
+
+    .challenge-card {
+      min-height: 150px;
+      border-left: 4px solid var(--red);
+      padding: 18px;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .progress-card,
+    .next-card,
+    .strategy-cta-card {
+      min-width: 0;
+      padding: 24px;
+    }
+
+    .progress-card {
+      overflow: hidden;
+    }
+
+    .progress-card h3,
+    .next-card h3,
+    .insight-panel h3,
+    .strategy-cta-card h3 {
+      margin: 0;
+      color: var(--ink);
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 2vw, 2rem);
+      font-weight: 500;
+      line-height: 1.08;
+    }
+
+    .progress-card h3 {
+      font-size: clamp(1.35rem, 1.45vw, 1.65rem);
+      line-height: 1.12;
+      overflow-wrap: anywhere;
+    }
+
+    .progress-card .check-list,
+    .next-card .check-list {
+      padding: 22px 0 0;
+    }
+
+    .insight-panel {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 30px;
+      margin-top: 44px;
+      padding: clamp(28px, 4vw, 48px);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(247, 245, 239, 0.88)),
+        url("assets/hemp-seed.png") right center / contain no-repeat;
+    }
+
+    .insight-panel p,
+    .strategy-cta-card p {
+      margin: 14px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .insight-list {
+      display: grid;
+      gap: 10px;
+      margin: 20px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .insight-list li {
+      border-bottom: 1px solid rgba(46, 46, 46, 0.1);
+      padding-bottom: 10px;
+      color: var(--charcoal);
+      font-size: 0.96rem;
+      line-height: 1.45;
+    }
+
+    .priority-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: var(--radius);
+      padding: 26px;
+      background: var(--charcoal);
+      color: var(--white);
+    }
+
+    .priority-panel h4 {
+      margin: 0;
+      color: #dfe9c9;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .priority-panel p {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .phase-eyebrow,
+    .article-date {
+      color: var(--brown);
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .article-date {
+      margin-bottom: 10px;
+      color: #dfe9c9;
+    }
+
+    .asset-strip {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      margin-top: 48px;
+      align-items: stretch;
+    }
+
+    .image-panel {
+      min-height: 420px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      background: #d7d0c1;
+      box-shadow: var(--shadow);
+    }
+
+    .image-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .feature-panel {
+      display: flex;
+      min-height: 420px;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: var(--radius);
+      padding: clamp(28px, 4vw, 48px);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .feature-panel h3,
+    .sponsor-card h3,
+    .media-card h3,
+    .placeholder h3 {
+      margin: 0;
+      color: var(--ink);
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: clamp(1.75rem, 3vw, 3.2rem);
+      font-weight: 500;
+      line-height: 1.05;
+    }
+
+    .feature-panel p,
+    .sponsor-card p,
+    .media-card p,
+    .placeholder p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .pill {
+      border: 1px solid rgba(110, 59, 31, 0.18);
+      border-radius: 999px;
+      padding: 9px 12px;
+      color: var(--brown);
+      background: rgba(110, 59, 31, 0.06);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .communications-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 42px;
+    }
+
+    .sponsor-card,
+    .placeholder,
+    .media-card {
+      padding: clamp(26px, 3.2vw, 40px);
+    }
+
+    .sponsor-price {
+      margin-top: 24px;
+      color: var(--brown);
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: clamp(2rem, 3.2vw, 3.4rem);
+      line-height: 1;
+    }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-top: 44px;
+    }
+
+    .article-card {
+      position: relative;
+      display: flex;
+      min-height: 395px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      color: var(--white);
+      background: #1f2320;
+      box-shadow: var(--shadow);
+      isolation: isolate;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .article-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 72px rgba(31, 35, 32, 0.2);
+    }
+
+    .article-card img {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 500ms ease;
+    }
+
+    .article-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .article-card::after {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.06), rgba(10, 12, 10, 0.82));
+    }
+
+    .article-body {
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+    }
+
+    .article-type {
+      width: max-content;
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--green);
+      padding-bottom: 6px;
+      font-size: 0.66rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .article-card h3 {
+      margin: 0;
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: clamp(1.35rem, 2.1vw, 2rem);
+      font-weight: 500;
+      line-height: 1.06;
+      overflow-wrap: anywhere;
+    }
+
+    .article-card p {
+      margin: 14px 0 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .thought-footer {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .media-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 360px;
+      background:
+        linear-gradient(135deg, rgba(35, 58, 77, 0.92), rgba(31, 35, 32, 0.86)),
+        url("assets/leadership-bales-clean.jpg") center / cover;
+      color: var(--white);
+    }
+
+    .media-card h3,
+    .media-card p {
+      color: var(--white);
+    }
+
+    .media-card p {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .policy-section {
+      background:
+        linear-gradient(180deg, rgba(247, 245, 239, 0.94), rgba(247, 245, 239, 0.98)),
+        url("assets/hemp-seed.png") center / cover fixed;
+    }
+
+    .policy-feature {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      margin-top: 48px;
+      align-items: stretch;
+    }
+
+    .act-visual {
+      position: relative;
+      min-height: 540px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      color: var(--white);
+      background: #151814;
+      box-shadow: var(--shadow);
+      isolation: isolate;
+    }
+
+    .act-visual img {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+    }
+
+    .act-visual::after {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background: linear-gradient(90deg, rgba(8, 11, 8, 0.82), rgba(8, 11, 8, 0.38));
+    }
+
+    .act-copy {
+      position: relative;
+      display: flex;
+      height: 100%;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(28px, 4vw, 56px);
+    }
+
+    .act-copy h3 {
+      max-width: 650px;
+      margin: 0;
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: clamp(2.7rem, 5vw, 5.8rem);
+      font-weight: 500;
+      line-height: 0.92;
+    }
+
+    .act-copy p {
+      max-width: 600px;
+      margin: 22px 0 0;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .policy-pill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .policy-pill {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: var(--radius);
+      padding: 14px;
+      color: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.1);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .relationship {
+      display: flex;
+      min-height: 540px;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(26px, 3.2vw, 42px);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .node-chain {
+      display: grid;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .node {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(35, 58, 77, 0.12);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      background: rgba(247, 245, 239, 0.78);
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .node span:last-child {
+      color: var(--green);
+      font-size: 1rem;
+    }
+
+    .audience-total-panel {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 36px;
+      border: 1px solid rgba(46, 46, 46, 0.12);
+      border-radius: var(--radius);
+      padding: clamp(24px, 4vw, 42px);
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(247, 245, 239, 0.9)),
+        url("assets/hemp-fiber.jpg") center / cover;
+      box-shadow: var(--shadow);
+    }
+
+    .audience-total {
+      border-left: 3px solid var(--green);
+      padding-left: 18px;
+    }
+
+    .audience-total strong {
+      display: block;
+      color: var(--brown);
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 4.2rem);
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    .audience-total span {
+      display: block;
+      margin-top: 8px;
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .growth-engine-section {
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(17, 22, 17, 0.93), rgba(17, 22, 17, 0.76)),
+        url("assets/hemp-fiber.jpg") center / cover;
+    }
+
+    .growth-engine-section .section-title {
+      color: var(--white);
+    }
+
+    .growth-engine-section .section-subtitle {
+      color: rgba(255, 255, 255, 0.76);
+    }
+
+    .growth-engine-section .section-kicker {
+      color: #dfe9c9;
+    }
+
+    .growth-engine {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(24px, 4vw, 54px);
+      margin-top: 50px;
+      align-items: center;
+    }
+
+    .engine-flow {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .engine-node {
+      position: relative;
+      display: flex;
+      min-height: 120px;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      padding: 16px 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      line-height: 1.25;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .engine-node::after {
+      position: absolute;
+      top: 50%;
+      right: -9px;
+      z-index: 2;
+      color: var(--green);
+      content: ">";
+      font-size: 1.1rem;
+      font-weight: 900;
+      transform: translateY(-50%);
+    }
+
+    .engine-node:last-child::after {
+      display: none;
+    }
+
+    .engine-node.primary {
+      border-color: rgba(127, 168, 59, 0.55);
+      background: rgba(127, 168, 59, 0.22);
+      color: #f4f8e9;
+    }
+
+    .engine-brief {
+      max-width: 820px;
+      border-left: 4px solid var(--green);
+      padding: 0 0 0 24px;
+    }
+
+    .engine-brief h3,
+    .annual-pillar h3,
+    .workstream-card h3,
+    .decision-card h3 {
+      margin: 0;
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: clamp(1.65rem, 2.8vw, 3rem);
+      font-weight: 500;
+      line-height: 1.05;
+    }
+
+    .engine-brief p {
+      margin: 16px 0 0;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .annual-plan-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 44px;
+    }
+
+    .annual-pillar {
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.84);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset;
+    }
+
+    .annual-pillar h3 {
+      font-size: clamp(1.3rem, 1.5vw, 1.65rem);
+      overflow-wrap: anywhere;
+    }
+
+    .pillar-status {
+      display: inline-flex;
+      width: max-content;
+      max-width: 100%;
+      margin: 16px 0 20px;
+      border-radius: 999px;
+      padding: 7px 9px;
+      color: var(--white);
+      background: var(--blue);
+      font-size: 0.64rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .pillar-timeline {
+      display: grid;
+      gap: 10px;
+    }
+
+    .pillar-step {
+      border-left: 3px solid rgba(127, 168, 59, 0.56);
+      padding-left: 12px;
+    }
+
+    .pillar-step strong {
+      display: block;
+      color: var(--brown);
+      font-size: 0.64rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .pillar-step span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .workstream-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 44px;
+    }
+
+    .workstream-card {
+      display: flex;
+      min-height: 300px;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      background: rgba(255, 255, 255, 0.82);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .workstream-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .workstream-card h3 {
+      font-size: clamp(1.55rem, 2.4vw, 2.35rem);
+    }
+
+    .workstream-card ul {
+      display: grid;
+      gap: 8px;
+      margin: 20px 0 0;
+      padding: 0;
+      color: var(--muted);
+      list-style: none;
+      line-height: 1.45;
+    }
+
+    .workstream-link {
+      display: inline-flex;
+      width: max-content;
+      margin-top: 22px;
+      color: var(--brown);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .decision-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 44px;
+    }
+
+    .decision-card {
+      padding: clamp(26px, 3.2vw, 42px);
+    }
+
+    .decision-card h3 {
+      color: var(--ink);
+    }
+
+    .decision-card .check-list {
+      padding: 24px 0 0;
+    }
+
+    .map-module {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 26px;
+      margin-top: 44px;
+      align-items: stretch;
+    }
+
+    .world-map {
+      position: relative;
+      min-height: 430px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid rgba(46, 46, 46, 0.12);
+      background: linear-gradient(180deg, #fbfaf6, #e8e2d2);
+    }
+
+    .world-map svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .map-point {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transform: translate(-12px, -12px);
+    }
+
+    .map-point::before {
+      display: block;
+      width: 14px;
+      height: 14px;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      content: "";
+      background: var(--green);
+      box-shadow: 0 0 0 6px rgba(127, 168, 59, 0.18);
+    }
+
+    .point-ghana {
+      top: 55%;
+      left: 49.5%;
+    }
+
+    .point-rwanda {
+      top: 60.5%;
+      left: 57.5%;
+    }
+
+    .point-malawi {
+      top: 67%;
+      left: 58.5%;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+      margin-top: 44px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .timeline-date {
+      border-left: 4px solid var(--green);
+      padding: 18px;
+      color: var(--brown);
+      background: rgba(255, 255, 255, 0.6);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .timeline-content {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      background: rgba(255, 255, 255, 0.76);
+    }
+
+    .timeline-content h3 {
+      margin: 0;
+      color: var(--ink);
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+
+    .timeline-content p {
+      margin: 9px 0 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 18px;
+    }
+
+    .calendar span {
+      display: grid;
+      min-height: 40px;
+      place-items: center;
+      border: 1px solid rgba(46, 46, 46, 0.08);
+      border-radius: 6px;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.54);
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .calendar .active-day {
+      color: var(--white);
+      background: var(--brown);
+    }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .phase {
+      position: relative;
+      min-height: 390px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .phase::before {
+      position: absolute;
+      top: 38px;
+      right: -16px;
+      width: 16px;
+      height: 2px;
+      content: "";
+      background: var(--green);
+    }
+
+    .phase:last-child::before {
+      display: none;
+    }
+
+    .phase-number {
+      color: var(--brown);
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .phase h3 {
+      margin: 14px 0 0;
+      color: var(--ink);
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: clamp(1.45rem, 1.85vw, 1.8rem);
+      font-weight: 500;
+      line-height: 1.06;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .phase-status {
+      display: inline-flex;
+      margin-top: 18px;
+      border-radius: 999px;
+      padding: 8px 10px;
+      color: var(--white);
+      background: var(--blue);
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .phase.current .phase-status {
+      background: var(--green);
+    }
+
+    .phase.future .phase-status {
+      background: var(--brown);
+    }
+
+    .phase ul {
+      display: grid;
+      gap: 8px;
+      margin: 24px 0 0;
+      padding: 0;
+      color: var(--muted);
+      list-style: none;
+      line-height: 1.45;
+    }
+
+    .action-table {
+      margin-top: 44px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 0.8fr 0.8fr 1.35fr;
+      border-top: 1px solid var(--line);
+    }
+
+    .action-row:first-child {
+      border-top: 0;
+    }
+
+    .action-row.header {
+      color: var(--white);
+      background: var(--charcoal);
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .action-cell {
+      padding: 16px 18px;
+      border-left: 1px solid var(--line);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .action-row.header .action-cell {
+      border-left-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .action-cell:first-child {
+      border-left: 0;
+      font-weight: 800;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      border-radius: 999px;
+      padding: 6px 9px;
+      color: var(--white);
+      background: var(--blue);
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .status-chip.green {
+      background: var(--green);
+    }
+
+    .status-chip.brown {
+      background: var(--brown);
+    }
+
+    .status-chip.red {
+      background: var(--red);
+    }
+
+    .final {
+      min-height: 92svh;
+      display: grid;
+      place-items: center;
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(18, 21, 18, 0.9), rgba(18, 21, 18, 0.58)),
+        url("assets/hemp-fiber.jpg") center / cover;
+    }
+
+    .final .section-inner {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(34px, 5vw, 80px);
+      align-items: center;
+    }
+
+    .final h2 {
+      margin: 0;
+      font-family: Georgia, Cambria, "Times New Roman", serif;
+      font-size: clamp(2.7rem, 7vw, 7.6rem);
+      font-weight: 500;
+      line-height: 0.92;
+      text-transform: uppercase;
+    }
+
+    .final-list {
+      display: grid;
+      gap: 11px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .final-list li {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 12px 0;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      font-weight: 800;
+    }
+
+    .final-copy {
+      margin-top: 24px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 1.06rem;
+      line-height: 1.75;
+    }
+
+    .final-logo {
+      display: inline-flex;
+      width: 104px;
+      height: 104px;
+      margin-bottom: 26px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .final-logo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .site-footer {
+      padding: 28px 20px;
+      color: rgba(255, 255, 255, 0.72);
+      background: #171a17;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 620ms ease, transform 620ms ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (min-width: 1181px) {
+      .mobile-panel.open {
+        display: none;
+      }
+    }
+
+    @media (max-width: 1600px) {
+      .brand-name {
+        display: none;
+      }
+
+      .nav-links {
+        gap: 8px;
+        font-size: 0.56rem;
+      }
+    }
+
+    @media (max-width: 1180px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: grid;
+      }
+
+      .top-nav {
+        background: rgba(31, 35, 32, 0.82);
+      }
+
+      .top-nav.scrolled {
+        background: rgba(247, 245, 239, 0.98);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .grid-4,
+      .article-grid,
+      .roadmap,
+      .challenge-grid,
+      .progress-grid,
+      .annual-plan-grid,
+      .workstream-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grid-3,
+      .next-grid,
+      .audience-bridge-grid,
+      .insight-panel,
+      .audience-total-panel,
+      .decision-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .asset-strip,
+      .communications-grid,
+      .thought-footer,
+      .policy-feature,
+      .map-module,
+      .growth-engine,
+      .final .section-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .engine-flow {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .act-visual,
+      .relationship,
+      .world-map {
+        min-height: 430px;
+      }
+
+      .phase::before {
+        display: none;
+      }
+
+      .action-row,
+      .action-row.header {
+        grid-template-columns: 1fr;
+      }
+
+      .action-row.header {
+        display: none;
+      }
+
+      .action-cell {
+        border-left: 0;
+        padding: 12px 18px;
+      }
+
+      .action-cell::before {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--brown);
+        font-size: 0.65rem;
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .action-cell:nth-child(1)::before {
+        content: "Priority";
+      }
+
+      .action-cell:nth-child(2)::before {
+        content: "Owner";
+      }
+
+      .action-cell:nth-child(3)::before {
+        content: "Status";
+      }
+
+      .action-cell:nth-child(4)::before {
+        content: "Timeline";
+      }
+
+      .action-cell:nth-child(5)::before {
+        content: "Next Step";
+      }
+    }
+
+    @media (max-width: 720px) {
+      .section-inner {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .article-grid,
+      .roadmap,
+      .policy-pill-grid,
+      .challenge-grid,
+      .progress-grid,
+      .next-grid,
+      .audience-bridge-grid,
+      .insight-panel,
+      .audience-total-panel,
+      .engine-flow,
+      .annual-plan-grid,
+      .workstream-grid,
+      .decision-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .engine-node::after {
+        top: auto;
+        right: 50%;
+        bottom: -16px;
+        transform: translateX(50%) rotate(90deg);
+      }
+
+      .hero {
+        min-height: 100svh;
+      }
+
+      .hero-logo {
+        margin-bottom: 24px;
+      }
+
+      .button-row {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .image-panel,
+      .feature-panel,
+      .article-card,
+      .act-visual,
+      .relationship,
+      .world-map {
+        min-height: 360px;
+      }
+
+      .timeline-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .calendar span {
+        min-height: 34px;
+        font-size: 0.66rem;
+      }
+
+      .nav-inner {
+        min-height: 64px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a class="brand-lockup" href="#top" aria-label="National Hemp Association board briefing home">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/nha-icon.png" alt=""></span>
+        <span class="brand-name">National Hemp<br>Association</span>
+      </a>
+      <div class="nav-links" aria-label="Board briefing sections">
+        <a href="#executive">Executive Summary</a>
+        <a href="#recovered">Recovered</a>
+        <a href="#assets">Controlled Assets</a>
+        <a href="#insights">Insights</a>
+        <a href="#growth-engine">Growth Engine</a>
+        <a href="#annual-plan">Annual Plan</a>
+        <a href="#workstreams">Workstreams</a>
+        <a href="#board-actions">Board Decisions</a>
+      </div>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+        <span aria-hidden="true"></span>
+      </button>
+    </div>
+    <div class="mobile-panel" id="mobilePanel">
+      <a href="#executive">Executive Summary</a>
+      <a href="#recovered">What Was Recovered</a>
+      <a href="#assets">What We Now Control</a>
+      <a href="#insights">What We Learned</a>
+      <a href="#growth-engine">Growth Engine</a>
+      <a href="#annual-plan">2026 Annual Growth Plan</a>
+      <a href="#workstreams">Workstream Dashboards</a>
+      <a href="#board-actions">Board Decisions</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero" aria-label="National Hemp Association June 2026 Board Briefing">
+      <video autoplay muted loop playsinline preload="metadata" aria-label="White House and American flag footage">
+        <source src="assets/white-house-flag.mp4" type="video/mp4">
+      </video>
+      <div class="hero-content reveal">
+        <div class="hero-logo" aria-label="National Hemp Association logo"><img src="assets/nha-icon.png" alt=""></div>
+        <div class="hero-eyebrow">June 2026 Board Briefing &amp; 2026 Operating Plan</div>
+        <h1>National Hemp Association</h1>
+        <h2>Recover. Stabilize. Activate. Grow.</h2>
+        <p>
+          Over the last quarter, NHA has focused on recovering and stabilizing the organization's critical assets, communications infrastructure, financial systems, membership systems, and federal compliance programs.
+        </p>
+        <p>
+          With that foundation now largely restored, the organization's focus is shifting toward strategic planning, member engagement, policy leadership, and sustainable growth.
+        </p>
+        <div class="button-row">
+          <a class="btn btn-primary" href="#executive">View Executive Summary</a>
+          <a class="btn btn-outline" href="#annual-plan">2026 Operating Plan</a>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"></div>
+    </section>
+
+    <section class="section dashboard-band" id="executive">
+      <div class="section-inner">
+        <div class="section-kicker reveal">Executive Summary</div>
+        <h2 class="section-title reveal">Recovery Complete.<br>Activation Beginning.</h2>
+        <p class="section-subtitle reveal">
+          Over the last 60 days, NHA leadership has focused on recovering and stabilizing the organization's critical systems, communications infrastructure, financial systems, membership systems, and federal compliance programs.
+        </p>
+        <p class="section-subtitle reveal">
+          With that foundation largely restored, the organization is now entering its activation and growth phase.
+        </p>
+
+        <div class="grid-4">
+          <div class="card dark kpi-card reveal">
+            <div class="kpi-number">Restored</div>
+            <div class="kpi-label">Systems Restored</div>
+            <div class="kpi-caption">Financial, membership, communications, infrastructure, and federal compliance systems are back under operational control.</div>
+          </div>
+          <div class="card dark kpi-card reveal">
+            <div class="kpi-number">Active</div>
+            <div class="kpi-label">Communications Activated</div>
+            <div class="kpi-caption">Website publishing, social media, newsletter infrastructure, and thought leadership channels are operating again.</div>
+          </div>
+          <div class="card dark kpi-card reveal">
+            <div class="kpi-number">Underway</div>
+            <div class="kpi-label">Membership Audit</div>
+            <div class="kpi-caption">Historical records, payment systems, and subscriber assets are being reconciled into a usable baseline.</div>
+          </div>
+          <div class="card dark kpi-card reveal">
+            <div class="kpi-number">Initiated</div>
+            <div class="kpi-label">Growth Strategy</div>
+            <div class="kpi-caption">NHA is moving from recovery work into membership growth, sponsor development, policy leadership, and industry activation.</div>
+          </div>
+        </div>
+
+        <div class="statement reveal">
+          NHA has regained operational control of its critical organizational assets. The board conversation can now shift from recovery to strategic activation and sustainable growth.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="recovered">
+      <div class="section-inner">
+        <div class="section-kicker reveal">What Was Recovered</div>
+        <h2 class="section-title reveal">First 60 Days.<br>Operational Control Restored.</h2>
+        <p class="section-subtitle reveal">
+          Sully Sullivan's first 60 days focused on restoring operational control, rebuilding critical infrastructure, re-establishing federal compliance, and creating the foundation for strategic growth.
+        </p>
+
+        <div class="section-kicker reveal" style="margin-top: 48px;">Operating Context at Transition</div>
+        <div class="challenge-grid">
+          <div class="challenge-card reveal">Fragmented systems and account access</div>
+          <div class="challenge-card reveal">Limited operational visibility</div>
+          <div class="challenge-card reveal">Incomplete membership records</div>
+          <div class="challenge-card reveal">Inactive communications infrastructure</div>
+          <div class="challenge-card reveal">Federal compliance requirements</div>
+          <div class="challenge-card reveal">No centralized CRM</div>
+          <div class="challenge-card reveal">Limited reporting capabilities</div>
+        </div>
+
+        <div class="section-kicker reveal" style="margin-top: 54px;">Recovery Dashboard</div>
+        <div class="progress-grid">
+          <div class="progress-card reveal">
+            <h3>Governance &amp; Operations</h3>
+            <ul class="check-list">
+              <li><span class="check">&#10003;</span>Executive Director transition completed</li>
+              <li><span class="check">&#10003;</span>Board support framework established</li>
+              <li><span class="check">&#10003;</span>Strategic planning process initiated</li>
+              <li><span class="check">&#10003;</span>Operational reporting framework initiated</li>
+            </ul>
+          </div>
+          <div class="progress-card reveal">
+            <h3>Financial Infrastructure</h3>
+            <ul class="check-list">
+              <li><span class="check">&#10003;</span>QuickBooks access restored</li>
+              <li><span class="check">&#10003;</span>PayPal access restored</li>
+              <li><span class="check">&#10003;</span>Payflow access restored</li>
+              <li><span class="check">&#10003;</span>Membership payment systems restored</li>
+              <li><span class="check">&#10003;</span>Recurring billing restored</li>
+            </ul>
+          </div>
+          <div class="progress-card reveal">
+            <h3>Membership Systems</h3>
+            <ul class="check-list">
+              <li><span class="check">&#10003;</span>Historical member database recovered</li>
+              <li><span class="check">&#10003;</span>Membership records recovered</li>
+              <li><span class="check">&#10003;</span>Membership payment visibility restored</li>
+              <li><span class="check">&#10003;</span>Membership audit initiated</li>
+            </ul>
+          </div>
+          <div class="progress-card reveal">
+            <h3>Communications Infrastructure</h3>
+            <ul class="check-list">
+              <li><span class="check">&#10003;</span>Constant Contact restored</li>
+              <li><span class="check">&#10003;</span>Newsletter platform recovered</li>
+              <li><span class="check">&#10003;</span>Website restored</li>
+              <li><span class="check">&#10003;</span>Publishing resumed</li>
+              <li><span class="check">&#10003;</span>Social media accounts restored</li>
+              <li><span class="check">&#10003;</span>Thought leadership content launched</li>
+              <li><span class="check">&#10003;</span>Press announcements published</li>
+            </ul>
+          </div>
+          <div class="progress-card reveal">
+            <h3>Grants &amp; Compliance</h3>
+            <ul class="check-list">
+              <li><span class="check">&#10003;</span>SAM.gov restored</li>
+              <li><span class="check">&#10003;</span>EMP grant administration active</li>
+              <li><span class="check">&#10003;</span>Federal compliance programs restored</li>
+              <li><span class="check">&#10003;</span>Africa assessment reporting submitted</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="statement reveal">
+          Recovery work has converted fragmented access and limited visibility into an operating foundation capable of supporting member engagement, policy leadership, sponsor development, and board-level reporting.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="assets">
+      <div class="section-inner">
+        <div class="section-kicker reveal">What We Now Control</div>
+        <h2 class="section-title reveal">One of the Largest Direct Platforms in Hemp.</h2>
+        <p class="section-subtitle reveal">
+          Restored communications and membership access gives NHA a direct audience platform that can now support membership growth, policy engagement, sponsorship development, and industry education.
+        </p>
+
+        <div class="grid-4">
+          <div class="card kpi-card reveal">
+            <div class="kpi-number"><span data-count="32960">32,960</span></div>
+            <div class="kpi-label">Email Database</div>
+            <div class="kpi-caption">Contacts recovered for review and activation</div>
+          </div>
+          <div class="card kpi-card reveal">
+            <div class="kpi-number"><span data-count="15719">15,719</span></div>
+            <div class="kpi-label">Active Subscribers</div>
+            <div class="kpi-caption">Current active newsletter audience</div>
+          </div>
+          <div class="card kpi-card reveal">
+            <div class="kpi-number"><span data-count="46000">46,000</span>+</div>
+            <div class="kpi-label">Facebook</div>
+            <div class="kpi-caption">Largest restored social channel</div>
+          </div>
+          <div class="card kpi-card reveal">
+            <div class="kpi-number"><span data-count="8152">8,152</span></div>
+            <div class="kpi-label">X</div>
+            <div class="kpi-caption">Policy and public conversation channel</div>
+          </div>
+          <div class="card kpi-card reveal">
+            <div class="kpi-number"><span data-count="3998">3,998</span></div>
+            <div class="kpi-label">Instagram</div>
+            <div class="kpi-caption">Visual storytelling and campaign channel</div>
+          </div>
+          <div class="card kpi-card reveal">
+            <div class="kpi-number"><span data-count="688">688</span></div>
+            <div class="kpi-label">YouTube</div>
+            <div class="kpi-caption">Education and meeting-content channel</div>
+          </div>
+          <div class="card kpi-card reveal">
+            <div class="kpi-number"><span data-count="164155">164,155</span></div>
+            <div class="kpi-label">Website Visitors</div>
+            <div class="kpi-caption">Monthly visitors</div>
+          </div>
+          <div class="card kpi-card reveal">
+            <div class="kpi-number"><span data-count="226545">226,545</span></div>
+            <div class="kpi-label">Website Traffic</div>
+            <div class="kpi-caption">Monthly pageviews</div>
+          </div>
+        </div>
+
+        <div class="audience-total-panel reveal">
+          <div class="audience-total">
+            <strong>58,838+</strong>
+            <span>Social Followers</span>
+          </div>
+          <div class="audience-total">
+            <strong>32,960</strong>
+            <span>Email Contacts</span>
+          </div>
+          <div class="audience-total">
+            <strong>91,798+</strong>
+            <span>Direct Audience Connections</span>
+          </div>
+        </div>
+
+        <div class="audience-bridge-grid">
+          <div class="strategy-cta-card reveal">
+            <h3>Audience Asset Ready for Activation</h3>
+            <p>
+              NHA now controls one of the largest direct communications platforms in the hemp industry, with enough scale to support reactivation, newsletter sponsorship, policy education, and coordinated Goodness of Hemp&reg; Campaign engagement.
+            </p>
+            <div class="pill-grid">
+              <span class="pill">Membership</span>
+              <span class="pill">Newsletter</span>
+              <span class="pill">Policy</span>
+              <span class="pill">Sponsors</span>
+            </div>
+          </div>
+          <div class="strategy-cta-card reveal">
+            <h3>Membership Activation Strategy</h3>
+            <p>
+              A dedicated strategy view connects email, social, website traffic, Goodness of Hemp&reg; Campaign education, HEMI alignment, and sponsor development into one growth funnel.
+            </p>
+            <div class="button-row" style="justify-content: flex-start;">
+              <a class="btn btn-green" href="membership-activation-strategy.html">Open Strategy Page</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="communications-grid">
+          <div class="card sponsor-card reveal">
+            <h3>Communications Recovery</h3>
+            <ul class="check-list" style="padding: 26px 0 0;">
+              <li><span class="check">&#10003;</span>Newsletter platform recovered</li>
+              <li><span class="check">&#10003;</span>Membership database recovered</li>
+              <li><span class="check">&#10003;</span>Subscriber list restored</li>
+              <li><span class="check">&#10003;</span>Social media active</li>
+              <li><span class="check">&#10003;</span>Website publishing active</li>
+              <li><span class="check">&#10003;</span>Membership outreach planning</li>
+            </ul>
+          </div>
+          <div class="card sponsor-card reveal">
+            <h3>Newsletter Sponsorship Opportunity</h3>
+            <p>
+              The NHA newsletter is preparing for relaunch and provides direct access to 15,719 active subscribers within a recovered database of 32,960 contacts.
+            </p>
+            <div class="sponsor-price">$350<span style="font-family: Inter, sans-serif; font-size: 1rem;">/month</span></div>
+            <p>Estimated distribution cost. Sponsorship opportunities available.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="insights" style="background: #fff;">
+      <div class="section-inner">
+        <div class="section-kicker reveal">What We Learned</div>
+        <h2 class="section-title reveal">The Opportunity Is Already Under NHA's Umbrella.</h2>
+        <p class="section-subtitle reveal">
+          Restored access has revealed that NHA's near-term growth opportunity is not only new acquisition. It is also activating the audience, historical members, and industry supporters already connected to the organization.
+        </p>
+
+        <div class="insight-panel reveal">
+          <div>
+            <div class="section-kicker">Membership Audit Findings</div>
+            <h3>Membership Assessment</h3>
+            <p>Current membership counts remain under review. Recent access to QuickBooks, historical member records, financial systems, and membership payment systems has created the opportunity for a complete membership reconciliation.</p>
+            <ul class="insight-list">
+              <li>32,960 email contacts recovered for review</li>
+              <li>15,719 active subscribers available for engagement</li>
+              <li>Membership records require reconciliation</li>
+              <li>Historical member status remains under review</li>
+              <li>Significant opportunity exists to reactivate former members</li>
+            </ul>
+          </div>
+          <div class="priority-panel">
+            <div>
+              <h4>Key Insight</h4>
+              <p>NHA's largest near-term growth opportunity may be activating the audience already under NHA's umbrella: historical members, active subscribers, social media audiences, website visitors, and industry supporters.</p>
+            </div>
+            <div class="pill-grid">
+              <span class="pill" style="color: #fff; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);">Baseline</span>
+              <span class="pill" style="color: #fff; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);">Reconciliation</span>
+              <span class="pill" style="color: #fff; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);">CRM Planning</span>
+              <span class="pill" style="color: #fff; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);">Activation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section growth-engine-section" id="growth-engine">
+      <div class="section-inner">
+        <div class="section-kicker reveal">The Growth Engine</div>
+        <h2 class="section-title reveal">Goodness of Hemp&reg; Turns Education Into Activation.</h2>
+        <p class="section-subtitle reveal">
+          The Goodness of Hemp campaign serves as the primary education and awareness platform that feeds audience growth, membership engagement, advocacy participation, sponsor development, and long-term industry leadership.
+        </p>
+
+        <div class="growth-engine">
+          <div class="engine-flow reveal" aria-label="Goodness of Hemp growth engine">
+            <div class="engine-node primary">Goodness of Hemp&reg;</div>
+            <div class="engine-node">Education</div>
+            <div class="engine-node">Newsletter</div>
+            <div class="engine-node">Membership</div>
+            <div class="engine-node">Advocacy</div>
+            <div class="engine-node">Sponsors</div>
+            <div class="engine-node primary">Industry Growth</div>
+          </div>
+          <div class="engine-brief reveal">
+            <h3>A national growth system, not a single campaign.</h3>
+            <p>
+              The growth plan connects campaign education, audience ownership, membership conversion, policy participation, and sponsor development into one operating model.
+            </p>
+            <div class="pill-grid">
+              <span class="pill" style="color: #fff; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);">Education</span>
+              <span class="pill" style="color: #fff; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);">Awareness</span>
+              <span class="pill" style="color: #fff; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);">Membership</span>
+              <span class="pill" style="color: #fff; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);">Advocacy</span>
+              <span class="pill" style="color: #fff; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);">Market Development</span>
+            </div>
+            <div class="button-row" style="justify-content: flex-start;">
+              <a class="btn btn-green" href="goodness-of-hemp.html">Goodness of Hemp Strategy</a>
+              <a class="btn btn-outline" href="goodness-of-hemp-act.html">Goodness of Hemp Act</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="annual-plan">
+      <div class="section-inner">
+        <div class="section-kicker reveal">2026 Annual Growth Plan</div>
+        <h2 class="section-title reveal">The Strategic Spine of the Operating Plan.</h2>
+        <p class="section-subtitle reveal">
+          The growth strategy becomes the annual operating plan when it is translated into milestones, owners, KPIs, board decisions, and a reporting cadence across membership, policy, communications, revenue, and organizational capacity.
+        </p>
+
+        <div class="roadmap">
+          <div class="phase reveal">
+            <div class="phase-number">Phase 1</div>
+            <h3>Recovery</h3>
+            <span class="phase-status">Completed</span>
+            <ul>
+              <li>Operational control restored</li>
+              <li>Critical assets recovered</li>
+              <li>Administrative visibility regained</li>
+            </ul>
+          </div>
+          <div class="phase current reveal">
+            <div class="phase-number">Phase 2</div>
+            <h3>Stabilization</h3>
+            <span class="phase-status">Current</span>
+            <ul>
+              <li>Systems operational</li>
+              <li>Compliance readiness restored</li>
+              <li>Executive reporting framework initiated</li>
+            </ul>
+          </div>
+          <div class="phase reveal">
+            <div class="phase-number">Phase 3</div>
+            <h3>Activation</h3>
+            <span class="phase-status">Next</span>
+            <ul>
+              <li>Membership outreach</li>
+              <li>Newsletter relaunch</li>
+              <li>CRM implementation</li>
+              <li>Goodness of Hemp&reg; Campaign education</li>
+              <li>The Goodness of Hemp Act policy support</li>
+            </ul>
+          </div>
+          <div class="phase future reveal">
+            <div class="phase-number">Phase 4</div>
+            <h3>Growth</h3>
+            <span class="phase-status">Future</span>
+            <ul>
+              <li>Membership growth</li>
+              <li>Revenue growth</li>
+              <li>Sponsor development</li>
+              <li>Industry partnerships</li>
+              <li>National leadership</li>
+              <li>Policy influence</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="annual-plan-grid">
+          <div class="annual-pillar reveal">
+            <div class="phase-eyebrow">Strategic Pillar 1</div>
+            <h3>Membership Growth</h3>
+            <span class="pillar-status">Membership Audit Underway</span>
+            <div class="pillar-timeline">
+              <div class="pillar-step"><strong>30 Days</strong><span>Historical reconciliation and CRM planning</span></div>
+              <div class="pillar-step"><strong>90 Days</strong><span>Newsletter relaunch and member outreach</span></div>
+              <div class="pillar-step"><strong>180 Days</strong><span>Membership campaign</span></div>
+              <div class="pillar-step"><strong>365 Days</strong><span>Sustainable membership growth</span></div>
+            </div>
+          </div>
+          <div class="annual-pillar reveal">
+            <div class="phase-eyebrow">Strategic Pillar 2</div>
+            <h3>Policy Leadership</h3>
+            <span class="pillar-status">Goodness of Hemp Act Launched</span>
+            <div class="pillar-timeline">
+              <div class="pillar-step"><strong>30 Days</strong><span>Stakeholder education</span></div>
+              <div class="pillar-step"><strong>90 Days</strong><span>Coalition engagement</span></div>
+              <div class="pillar-step"><strong>180 Days</strong><span>Advocacy expansion</span></div>
+              <div class="pillar-step"><strong>365 Days</strong><span>National policy leadership</span></div>
+            </div>
+          </div>
+          <div class="annual-pillar reveal">
+            <div class="phase-eyebrow">Strategic Pillar 3</div>
+            <h3>Audience &amp; Communications</h3>
+            <span class="pillar-status">Infrastructure Restored</span>
+            <div class="pillar-timeline">
+              <div class="pillar-step"><strong>30 Days</strong><span>Newsletter strategy</span></div>
+              <div class="pillar-step"><strong>90 Days</strong><span>Audience activation</span></div>
+              <div class="pillar-step"><strong>180 Days</strong><span>Content expansion</span></div>
+              <div class="pillar-step"><strong>365 Days</strong><span>National thought leadership platform</span></div>
+            </div>
+          </div>
+          <div class="annual-pillar reveal">
+            <div class="phase-eyebrow">Strategic Pillar 4</div>
+            <h3>Revenue &amp; Sponsorship</h3>
+            <span class="pillar-status">Framework Development</span>
+            <div class="pillar-timeline">
+              <div class="pillar-step"><strong>30 Days</strong><span>Sponsor inventory</span></div>
+              <div class="pillar-step"><strong>90 Days</strong><span>Sponsor outreach</span></div>
+              <div class="pillar-step"><strong>180 Days</strong><span>Revenue partnerships</span></div>
+              <div class="pillar-step"><strong>365 Days</strong><span>Diversified revenue streams</span></div>
+            </div>
+          </div>
+          <div class="annual-pillar reveal">
+            <div class="phase-eyebrow">Strategic Pillar 5</div>
+            <h3>Organizational Capacity</h3>
+            <span class="pillar-status">Recovery Complete</span>
+            <div class="pillar-timeline">
+              <div class="pillar-step"><strong>30 Days</strong><span>KPI reporting</span></div>
+              <div class="pillar-step"><strong>90 Days</strong><span>CRM implementation</span></div>
+              <div class="pillar-step"><strong>180 Days</strong><span>Operational optimization</span></div>
+              <div class="pillar-step"><strong>365 Days</strong><span>Scalable association infrastructure</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dashboard-band" id="workstreams">
+      <div class="section-inner">
+        <div class="section-kicker reveal">Workstream Dashboards</div>
+        <h2 class="section-title reveal">Six Operating Tracks for 2026.</h2>
+        <p class="section-subtitle reveal">
+          Each workstream converts recovered infrastructure into board-visible execution, metrics, and decision points.
+        </p>
+
+        <div class="workstream-grid">
+          <a class="workstream-card reveal" href="membership-activation-strategy.html">
+            <div>
+              <h3>Membership</h3>
+              <ul>
+                <li>Membership activation strategy</li>
+                <li>Historical member audit</li>
+                <li>CRM planning</li>
+                <li>HEMI alignment</li>
+              </ul>
+            </div>
+            <span class="workstream-link">Open Strategy</span>
+          </a>
+          <a class="workstream-card reveal" href="#thought">
+            <div>
+              <h3>Communications</h3>
+              <ul>
+                <li>Website</li>
+                <li>Social media</li>
+                <li>Newsletter</li>
+                <li>Thought leadership</li>
+                <li>Audience growth</li>
+              </ul>
+            </div>
+            <span class="workstream-link">View Dashboard</span>
+          </a>
+          <a class="workstream-card reveal" href="goodness-of-hemp-act.html">
+            <div>
+              <h3>Policy</h3>
+              <ul>
+                <li>Goodness of Hemp Act</li>
+                <li>Industry advocacy</li>
+                <li>Coalition engagement</li>
+                <li>Federal priorities</li>
+              </ul>
+            </div>
+            <span class="workstream-link">Open Policy Page</span>
+          </a>
+          <a class="workstream-card reveal" href="#grants">
+            <div>
+              <h3>Grants</h3>
+              <ul>
+                <li>EMP grant</li>
+                <li>Africa assessments</li>
+                <li>Grant matrix</li>
+                <li>Future opportunities</li>
+              </ul>
+            </div>
+            <span class="workstream-link">View Dashboard</span>
+          </a>
+          <a class="workstream-card reveal" href="#events">
+            <div>
+              <h3>Events</h3>
+              <ul>
+                <li>Industry calendar</li>
+                <li>Board participation</li>
+                <li>Speaking opportunities</li>
+                <li>Goodness of Hemp visibility</li>
+              </ul>
+            </div>
+            <span class="workstream-link">View Dashboard</span>
+          </a>
+          <a class="workstream-card reveal" href="#financial">
+            <div>
+              <h3>Finance</h3>
+              <ul>
+                <li>System restoration</li>
+                <li>Reporting framework</li>
+                <li>Membership revenue</li>
+                <li>Sponsor revenue</li>
+              </ul>
+            </div>
+            <span class="workstream-link">View Dashboard</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="thought" style="background: #fff;">
+      <div class="section-inner">
+        <div class="section-kicker reveal">Thought Leadership &amp; Industry Voice</div>
+        <h2 class="section-title reveal">Leading the National Conversation</h2>
+        <p class="section-subtitle reveal">
+          NHA has moved beyond recovery and has resumed its role as a national voice for industrial hemp policy, education, and industry leadership.
+        </p>
+
+        <div class="article-grid">
+          <a class="article-card reveal" href="https://nationalhempassociation.org/a-defining-moment-for-hemp-why-nha-is-leading-the-conversation/" target="_blank" rel="noreferrer">
+            <img src="assets/geoff-whaling-nha-clean.jpg" alt="Geoff Whaling speaking at an NHA event" loading="lazy">
+            <div class="article-body">
+              <div class="article-date">June 2026</div>
+              <div class="article-type">Policy</div>
+              <h3>A Defining Moment for Hemp</h3>
+              <p>By Geoff Whaling</p>
+            </div>
+          </a>
+          <a class="article-card reveal" href="https://nationalhempassociation.org/setting-the-record-straight-the-moment-that-defines-american-hemp/" target="_blank" rel="noreferrer">
+            <img src="assets/bales-nha-clean.jpg" alt="Industrial hemp bales at a processing facility" loading="lazy">
+            <div class="article-body">
+              <div class="article-date">May 3, 2026</div>
+              <div class="article-type">Policy</div>
+              <h3>Setting the Record Straight</h3>
+              <p>By Sully Sullivan</p>
+            </div>
+          </a>
+          <a class="article-card reveal" href="https://cannabisnow.com/when-donald-trump-signed-the-2018-farm-bill-containing-the-hemp-farming-act-championed-by-ky-senator-mitch-mcconnell-the-intent-was-clear-restore-a-legitimate-agricultural-commodity-a/" target="_blank" rel="noreferrer">
+            <img src="assets/hijacking-nha-clean.jpg" alt="American flag on an agricultural building" loading="lazy">
+            <div class="article-body">
+              <div class="article-date">April 28, 2026</div>
+              <div class="article-type">Opinion</div>
+              <h3>When Bad Actors Hijack Hemp and Risk Derailing an American Opportunity</h3>
+              <p>By Geoff Whaling</p>
+            </div>
+          </a>
+          <a class="article-card reveal" href="https://www.globenewswire.com/news-release/2026/04/21/3277845/0/en/National-Hemp-Association-and-Hemp-Education-and-Marketing-Initiative-Announce-Leadership-Appointments-and-National-Initiative-to-Advance-U-S-Hemp-Industry.html" target="_blank" rel="noreferrer">
+            <img src="assets/leadership-capitol-clean.jpg" alt="Sully Sullivan and Morgan at the U.S. Capitol" loading="lazy">
+            <div class="article-body">
+              <div class="article-date">April 21, 2026</div>
+              <div class="article-type">Leadership</div>
+              <h3>A New Chapter of Unity and Growth: Leadership Appointments and Industry Initiative</h3>
+              <p>NHA and HEMI</p>
+            </div>
+          </a>
+          <a class="article-card reveal" href="#policy">
+            <img src="assets/goodness-of-hemp-act-clean.jpg" alt="U.S. Capitol dome for Goodness of Hemp Act policy work" loading="lazy">
+            <div class="article-body">
+              <div class="article-date">June 2026</div>
+              <div class="article-type">Campaign + Policy</div>
+              <h3>The Goodness of Hemp&reg; Campaign</h3>
+              <p>Launched in conjunction with The Goodness of Hemp Act, the actual policy.</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="thought-footer">
+          <div class="card media-card reveal">
+            <div>
+              <div class="section-kicker" style="color: #dfe9c9;">Featured Media</div>
+              <h3>National Leadership Announcement</h3>
+              <p>
+                The National Hemp Association and Hemp Education and Marketing Initiative announced leadership appointments and a national initiative to advance the U.S. hemp industry.
+              </p>
+            </div>
+            <div class="button-row" style="justify-content: flex-start;">
+              <a class="btn btn-primary" href="https://www.globenewswire.com/news-release/2026/04/21/3277845/0/en/National-Hemp-Association-and-Hemp-Education-and-Marketing-Initiative-Announce-Leadership-Appointments-and-National-Initiative-to-Advance-U-S-Hemp-Industry.html" target="_blank" rel="noreferrer">Read Announcement</a>
+            </div>
+          </div>
+
+          <div class="statement reveal" style="margin-top: 0;">
+            NHA has resumed publishing, advocacy, education, and leadership communications designed to shape the future of industrial hemp in America.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section policy-section" id="policy">
+      <div class="section-inner">
+        <div class="section-kicker reveal">Policy &amp; Advocacy</div>
+        <h2 class="section-title reveal">Policy Leadership</h2>
+        <p class="section-subtitle reveal">Advancing a framework for the future of American hemp.</p>
+
+        <div class="policy-feature">
+          <div class="act-visual reveal">
+            <img src="assets/goodness-of-hemp-act-clean.jpg" alt="U.S. Capitol dome for Goodness of Hemp Act policy work" loading="lazy">
+            <div class="act-copy">
+              <h3>The Goodness of Hemp Act</h3>
+              <p>
+                The actual policy framework launched in conjunction with the Goodness of Hemp&reg; Campaign to advance policy clarity, farmer confidence, industry education, membership growth, and market development.
+              </p>
+              <div class="policy-pill-grid">
+                <div class="policy-pill">Federal Engagement</div>
+                <div class="policy-pill">Industry Education</div>
+                <div class="policy-pill">Coalition Building</div>
+                <div class="policy-pill">Farmer Advocacy</div>
+                <div class="policy-pill">Market Development</div>
+                <div class="policy-pill">Membership Activation</div>
+              </div>
+              <div class="button-row" style="justify-content: flex-start;">
+                <a class="btn btn-green" href="goodness-of-hemp-act.html">Open Policy Page</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="card relationship reveal">
+            <div>
+              <div class="section-kicker">Campaign Framework</div>
+              <h3 class="serif" style="font-size: clamp(2rem, 3.8vw, 4rem); line-height: 1; margin: 0;">The Goodness of Hemp&reg; Campaign</h3>
+              <p style="color: var(--muted); line-height: 1.7;">
+                The campaign is NHA's education, awareness, and engagement platform. The Goodness of Hemp Act is the actual policy launched in conjunction with it.
+              </p>
+              <div class="node-chain" aria-label="Goodness of Hemp relationship graphic">
+                <div class="node"><span>NHA</span><span>&harr;</span></div>
+                <div class="node"><span>HEMI</span><span>&harr;</span></div>
+                <div class="node"><span>Goodness of Hemp&reg; Campaign</span><span>&harr;</span></div>
+                <div class="node"><span>The Goodness of Hemp Act</span><span>&harr;</span></div>
+                <div class="node"><span>Industry Stakeholders</span><span>&harr;</span></div>
+              </div>
+            </div>
+            <div class="pill-grid">
+              <span class="pill">Education</span>
+              <span class="pill">Policy</span>
+              <span class="pill">Membership</span>
+              <span class="pill">Industry Awareness</span>
+              <span class="pill">Market Development</span>
+              <span class="pill">Advocacy</span>
+            </div>
+            <div class="button-row" style="justify-content: flex-start;">
+              <a class="btn btn-green" href="goodness-of-hemp.html">Open Campaign Strategy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dashboard-band" id="grants">
+      <div class="section-inner">
+        <div class="section-kicker reveal">Grants &amp; International Programs</div>
+        <h2 class="section-title reveal">Building Capacity</h2>
+        <p class="section-subtitle reveal">Federal systems are restored and international program reporting is moving through the reimbursement cycle.</p>
+
+        <div class="grid-3">
+          <div class="card dark kpi-card reveal">
+            <div class="kpi-number">Active</div>
+            <div class="kpi-label">EMP Grant</div>
+            <div class="kpi-caption">Program administration active.</div>
+          </div>
+          <div class="card dark kpi-card reveal">
+            <div class="kpi-number">Restored</div>
+            <div class="kpi-label">Federal Compliance</div>
+            <div class="kpi-caption">SAM.gov, UEI, and federal administration systems recovered.</div>
+          </div>
+          <div class="card dark kpi-card reveal">
+            <div class="kpi-number">Soon</div>
+            <div class="kpi-label">Grant Matrix</div>
+            <div class="kpi-caption">Future grant opportunities database.</div>
+          </div>
+        </div>
+
+        <div class="map-module">
+          <div class="world-map reveal" aria-label="World map showing Malawi, Rwanda, and Ghana">
+            <svg viewBox="0 0 1000 520" role="img" aria-hidden="true">
+              <defs>
+                <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+                  <path d="M 80 0 L 0 0 0 80" fill="none" stroke="rgba(46,46,46,0.08)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="1000" height="520" fill="url(#grid)"/>
+              <path d="M155 160 C95 175 66 218 78 264 C94 330 155 333 186 384 C214 430 248 434 267 389 C282 354 236 326 237 286 C238 234 294 217 280 178 C264 136 209 140 155 160Z" fill="rgba(35,58,77,0.18)"/>
+              <path d="M315 120 C390 78 490 92 546 138 C590 174 642 158 705 180 C774 203 819 250 790 292 C755 345 662 304 625 352 C594 392 555 395 526 348 C487 286 422 305 375 272 C319 234 267 164 315 120Z" fill="rgba(35,58,77,0.16)"/>
+              <path d="M522 220 C590 212 638 255 642 318 C646 386 607 442 552 444 C512 446 510 390 486 358 C464 329 426 308 446 263 C461 232 487 224 522 220Z" fill="rgba(110,59,31,0.22)"/>
+              <path d="M710 350 C748 326 808 348 823 389 C838 432 797 457 747 449 C703 442 671 374 710 350Z" fill="rgba(35,58,77,0.15)"/>
+              <path d="M232 372 C275 378 303 408 296 448 C290 480 245 490 209 465 C174 441 182 385 232 372Z" fill="rgba(35,58,77,0.15)"/>
+            </svg>
+            <div class="map-point point-ghana">Ghana</div>
+            <div class="map-point point-rwanda">Rwanda</div>
+            <div class="map-point point-malawi">Malawi</div>
+          </div>
+
+          <div class="card dark sponsor-card reveal">
+            <h3 style="color: #fff;">International Assessment Work</h3>
+            <p style="color: rgba(255,255,255,0.7);">Countries: Malawi, Rwanda, Ghana.</p>
+            <ul class="check-list" style="padding: 18px 0 0; color: #fff;">
+              <li><span class="check">&#10003;</span>Assessments completed</li>
+              <li><span class="check">&#10003;</span>Reporting submitted</li>
+              <li><span class="check">&#10003;</span>Reimbursements in progress</li>
+            </ul>
+            <details style="margin-top: 20px;">
+              <summary class="pill" style="cursor: pointer; width: max-content; color: #fff; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);">Upcoming Deliverables</summary>
+              <ul class="check-list" style="padding: 18px 0 0; color: #fff;">
+                <li><span class="check">&#10003;</span>Blog publication</li>
+                <li><span class="check">&#10003;</span>Newsletter publication</li>
+                <li><span class="check">&#10003;</span>Public reporting</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="events">
+      <div class="section-inner">
+        <div class="section-kicker reveal">Events &amp; Industry Engagement</div>
+        <h2 class="section-title reveal">National Industry Engagement</h2>
+        <p class="section-subtitle reveal">A steady cadence of policy, board, coalition, and campaign activity moves the organization from restoration into activation.</p>
+
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-date">June 9, 2026</div>
+            <div class="timeline-content">
+              <h3>Geoff Whaling at CANNRA</h3>
+              <p>Geoff Whaling is scheduled to speak at CANNRA in Oklahoma, elevating NHA's regulatory, education, and market development voice.</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-date">Week of June 15, 2026</div>
+            <div class="timeline-content">
+              <h3>Goodness of Hemp&reg; Park City Activation</h3>
+              <p>The Goodness of Hemp&reg; Campaign will host hemp gift engagement at a Republican event in Park City, connecting policy awareness with high-value stakeholder education.</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-date">Upcoming</div>
+            <div class="timeline-content">
+              <h3>Board Participation</h3>
+              <p>Bring board members into the listening tour, roadmap, and strategic priorities process.</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-date">Upcoming</div>
+            <div class="timeline-content">
+              <h3>Coalition Meetings</h3>
+              <p>Coordinate Goodness of Hemp&reg; Campaign activities, The Goodness of Hemp Act policy events, and stakeholder alignment.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card placeholder reveal">
+            <h3>Event Calendar Module</h3>
+            <p>Placeholder for future interactive calendar.</p>
+            <div class="calendar" aria-label="Future event calendar placeholder">
+              <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+              <span>1</span><span>2</span><span class="active-day">3</span><span>4</span><span>5</span><span>6</span><span>7</span>
+              <span>8</span><span class="active-day">9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+              <span>15</span><span>16</span><span>17</span><span class="active-day">18</span><span>19</span><span>20</span><span>21</span>
+            </div>
+          </div>
+          <div class="image-panel reveal">
+            <img src="assets/goodness-tradebooth-calendar.jpg" alt="National Hemp Association Goodness of Hemp event booth with hemp products on display" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dashboard-band" id="financial">
+      <div class="section-inner">
+        <div class="section-kicker reveal">Financial Overview</div>
+        <h2 class="section-title reveal">Operational Stability</h2>
+        <p class="section-subtitle reveal">An executive-level view of restored systems, operating controls, and the administrative foundation required for sustainable growth.</p>
+
+        <div class="grid-3">
+          <div class="card dark kpi-card reveal">
+            <div class="kpi-number">Restored</div>
+            <div class="kpi-label">Membership Infrastructure</div>
+            <div class="kpi-caption">Database and member payment flow recovered.</div>
+          </div>
+          <div class="card dark kpi-card reveal">
+            <div class="kpi-number">Online</div>
+            <div class="kpi-label">Recurring Billing</div>
+            <div class="kpi-caption">Recurring membership billing operational.</div>
+          </div>
+          <div class="card dark kpi-card reveal">
+            <div class="kpi-number">Online</div>
+            <div class="kpi-label">Payment Systems</div>
+            <div class="kpi-caption">PayPal, Payflow, and processing infrastructure restored.</div>
+          </div>
+          <div class="card dark kpi-card reveal">
+            <div class="kpi-number">Active</div>
+            <div class="kpi-label">Communications Infrastructure</div>
+            <div class="kpi-caption">Newsletter and audience systems operating.</div>
+          </div>
+          <div class="card dark kpi-card reveal">
+            <div class="kpi-number">Ready</div>
+            <div class="kpi-label">Federal Grant Administration</div>
+            <div class="kpi-caption">Compliance systems restored for grant activity.</div>
+          </div>
+          <div class="card dark kpi-card reveal">
+            <div class="kpi-number">Stable</div>
+            <div class="kpi-label">Executive Oversight</div>
+            <div class="kpi-caption">Board discussion can shift from recovery to strategy.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="board-actions" style="background: #fff;">
+      <div class="section-inner">
+        <div class="section-kicker reveal">Board Actions &amp; Discussion</div>
+        <h2 class="section-title reveal">Board Priorities &amp; Decisions</h2>
+        <p class="section-subtitle reveal">The board can accelerate NHA's growth by aligning around membership activation, sponsorship, industry outreach, and the 2026 operating plan.</p>
+
+        <div class="decision-grid">
+          <div class="card decision-card reveal">
+            <h3>Board Support Requested</h3>
+            <ul class="check-list">
+              <li><span class="check">&#10003;</span>Membership growth</li>
+              <li><span class="check">&#10003;</span>Sponsor introductions</li>
+              <li><span class="check">&#10003;</span>Industry outreach</li>
+              <li><span class="check">&#10003;</span>Event participation</li>
+              <li><span class="check">&#10003;</span>Goodness of Hemp&reg; promotion</li>
+              <li><span class="check">&#10003;</span>Thought leadership amplification</li>
+            </ul>
+          </div>
+          <div class="card decision-card reveal">
+            <h3>Upcoming Decisions</h3>
+            <ul class="check-list">
+              <li><span class="check">&#10003;</span>CRM framework</li>
+              <li><span class="check">&#10003;</span>Membership structure</li>
+              <li><span class="check">&#10003;</span>HEMI alignment</li>
+              <li><span class="check">&#10003;</span>Communications strategy</li>
+              <li><span class="check">&#10003;</span>Revenue priorities</li>
+              <li><span class="check">&#10003;</span>Industry initiatives</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="action-table reveal" role="table" aria-label="Executive action tracker">
+          <div class="action-row header" role="row">
+            <div class="action-cell" role="columnheader">Priority</div>
+            <div class="action-cell" role="columnheader">Owner</div>
+            <div class="action-cell" role="columnheader">Status</div>
+            <div class="action-cell" role="columnheader">Timeline</div>
+            <div class="action-cell" role="columnheader">Next Step</div>
+          </div>
+          <div class="action-row" role="row">
+            <div class="action-cell">Membership Outreach Strategy</div>
+            <div class="action-cell">Executive Director</div>
+            <div class="action-cell"><span class="status-chip green">Ready</span></div>
+            <div class="action-cell">30 days</div>
+            <div class="action-cell">Confirm segmentation and board support.</div>
+          </div>
+          <div class="action-row" role="row">
+            <div class="action-cell">Newsletter Relaunch</div>
+            <div class="action-cell">Communications</div>
+            <div class="action-cell"><span class="status-chip green">Ready</span></div>
+            <div class="action-cell">30 days</div>
+            <div class="action-cell">Approve sponsor approach and editorial cadence.</div>
+          </div>
+          <div class="action-row" role="row">
+            <div class="action-cell">Goodness of Hemp&reg; Campaign &amp; Act Support</div>
+            <div class="action-cell">Chairman</div>
+            <div class="action-cell"><span class="status-chip brown">Active</span></div>
+            <div class="action-cell">Ongoing</div>
+            <div class="action-cell">Align board participation and coalition outreach.</div>
+          </div>
+          <div class="action-row" role="row">
+            <div class="action-cell">Grant Matrix Completion</div>
+            <div class="action-cell">Staff</div>
+            <div class="action-cell"><span class="status-chip">Build</span></div>
+            <div class="action-cell">60 days</div>
+            <div class="action-cell">Prioritize near-term federal and foundation opportunities.</div>
+          </div>
+          <div class="action-row" role="row">
+            <div class="action-cell">Event Calendar Development</div>
+            <div class="action-cell">Staff</div>
+            <div class="action-cell"><span class="status-chip">Build</span></div>
+            <div class="action-cell">60 days</div>
+            <div class="action-cell">Collect confirmed conferences, speaking, and policy dates.</div>
+          </div>
+          <div class="action-row" role="row">
+            <div class="action-cell">Board Listening Tour</div>
+            <div class="action-cell">Executive Director</div>
+            <div class="action-cell"><span class="status-chip red">Plan</span></div>
+            <div class="action-cell">90 days</div>
+            <div class="action-cell">Schedule board and key stakeholder interviews.</div>
+          </div>
+          <div class="action-row" role="row">
+            <div class="action-cell">2026 Annual Growth Plan Finalization</div>
+            <div class="action-cell">Board</div>
+            <div class="action-cell"><span class="status-chip brown">Decision</span></div>
+            <div class="action-cell">June 2026</div>
+            <div class="action-cell">Confirm strategic priorities and resource requirements.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section final">
+      <div class="section-inner">
+        <div class="reveal">
+          <div class="final-logo" aria-label="National Hemp Association logo"><img src="assets/nha-icon.png" alt=""></div>
+          <h2>The Future of Hemp Starts Here</h2>
+        </div>
+        <div class="reveal">
+          <ul class="final-list">
+            <li><span class="check">&#10003;</span>Operational control restored.</li>
+            <li><span class="check">&#10003;</span>Communications restored.</li>
+            <li><span class="check">&#10003;</span>Membership systems restored.</li>
+            <li><span class="check">&#10003;</span>Federal compliance restored.</li>
+            <li><span class="check">&#10003;</span>Foundation established.</li>
+          </ul>
+          <p class="final-copy">
+            The National Hemp Association is now positioned to focus on member engagement, policy leadership, industry education, and sustainable growth.
+          </p>
+          <div class="button-row" style="justify-content: flex-start;">
+            <a class="btn btn-primary" href="#annual-plan">View 2026 Annual Plan</a>
+            <a class="btn btn-green" href="membership-activation-strategy.html">Membership Activation Strategy</a>
+            <a class="btn btn-outline" href="board-materials-summary.txt" download>Download Board Materials</a>
+            <a class="btn btn-outline" href="mailto:sully@nationalhempassociation.org">Contact Executive Director</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    National Hemp Association | June 2026 Board Briefing | Presented by Geoff Whaling, Chairman, and Sully Sullivan, Executive Director
+  </footer>
+
+  <script>
+    const nav = document.querySelector(".top-nav");
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mobilePanel = document.querySelector("#mobilePanel");
+    const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
+    const allMobileLinks = Array.from(document.querySelectorAll(".mobile-panel a"));
+    const sections = navLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+
+    function updateNavState() {
+      nav.classList.toggle("scrolled", window.scrollY > 28);
+    }
+
+    updateNavState();
+    window.addEventListener("scroll", updateNavState, { passive: true });
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = mobilePanel.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    allMobileLinks.forEach((link) => {
+      link.addEventListener("click", () => {
+        mobilePanel.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 1180 && mobilePanel.classList.contains("open")) {
+        mobilePanel.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+          });
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+
+    sections.forEach((section) => sectionObserver.observe(section));
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -10% 0px", threshold: 0.12 }
+    );
+
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+    const countObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          const element = entry.target;
+          const target = Number(element.dataset.count);
+          const duration = 850;
+          const start = performance.now();
+
+          function tick(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const value = Math.round(target * eased);
+            element.textContent = value.toLocaleString();
+            if (progress < 1) requestAnimationFrame(tick);
+          }
+
+          requestAnimationFrame(tick);
+          countObserver.unobserve(element);
+        });
+      },
+      { threshold: 0.7 }
+    );
+
+    document.querySelectorAll("[data-count]").forEach((element) => countObserver.observe(element));
+  </script>
+</body>
+</html>
